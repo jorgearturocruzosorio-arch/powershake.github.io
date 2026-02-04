@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muscle & Shakes | Pedidos</title>
+    <style>
+        :root {
+            --bg-black: #0e0e0e;
+            --card-gray: #1a1a1a;
+            --muscle-red: #d32f2f;
+            --muscle-yellow: #ffeb3b;
+            --text-white: #ffffff;
+        }
+
+        body { 
+            font-family: 'Arial Black', sans-serif; 
+            background-color: var(--bg-black); 
+            color: var(--text-white); 
+            margin: 0; padding: 20px; 
+        }
+        
+        .container { max-width: 500px; margin: auto; }
+        
+        h1 { text-align: center; color: var(--muscle-yellow); font-size: 2.5em; margin-bottom: 5px; text-shadow: 2px 2px var(--muscle-red); }
+        .subtitle { text-align: center; color: var(--muscle-red); font-weight: bold; margin-bottom: 30px; }
+
+        .section { 
+            background: var(--card-gray); 
+            padding: 20px; 
+            border-radius: 15px; 
+            margin-bottom: 20px; 
+            border: 1px solid #333;
+            box-shadow: 5px 5px 0px var(--muscle-red);
+        }
+
+        h3 { color: var(--muscle-yellow); border-bottom: 2px solid var(--muscle-red); padding-bottom: 5px; margin-top: 0; }
+        
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: var(--muscle-yellow); font-size: 0.9em; }
+        
+        input[type="text"], input[type="time"], textarea {
+            width: 100%; padding: 12px; border-radius: 8px; border: none; background: #333; color: white; box-sizing: border-box;
+        }
+
+        .option { display: flex; align-items: center; margin: 12px 0; cursor: pointer; font-size: 1.1em; }
+        input[type="radio"], input[type="checkbox"] { accent-color: var(--muscle-red); margin-right: 15px; transform: scale(1.3); }
+
+        .price-tag { margin-left: auto; color: var(--muscle-yellow); font-weight: bold; }
+        
+        button { 
+            width: 100%; padding: 20px; background: var(--muscle-red); color: white; border: none; 
+            border-radius: 10px; font-size: 20px; font-weight: bold; cursor: pointer;
+            text-transform: uppercase; transition: 0.3s; border-bottom: 5px solid #8b0000;
+        }
+        button:hover { background: #ff0000; transform: translateY(-2px); }
+
+        .promo-box { border: 2px dashed var(--muscle-yellow); padding: 15px; border-radius: 10px; color: var(--muscle-yellow); text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>MUSCLE & SHAKES</h1>
+    <div class="subtitle">POWER NUTRITION BAR</div>
+
+    <div class="section">
+        <h3>📍 DATOS DE ENTREGA</h3>
+        <div class="input-group">
+            <label>NOMBRE COMPLETO:</label>
+            <input type="text" id="nombre" placeholder="¿A quién entregamos?">
+        </div>
+        <div class="input-group">
+            <label>DIRECCIÓN (O "EN LOCAL"):</label>
+            <textarea id="direccion" rows="2" placeholder="Calle, número, colonia..."></textarea>
+        </div>
+        <div class="input-group">
+            <label>HORARIO DE ENTREGA:</label>
+            <input type="time" id="horario">
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>1. TU BASE ($95)</h3>
+        <label class="option"><input type="radio" name="base" value="Vainilla" checked> VAINILLA</label>
+        <label class="option"><input type="radio" name="base" value="Chocolate"> CHOCOLATE</label>
+    </div>
+
+    <div class="section">
+        <h3>2. RECETA ESTRELLA</h3>
+        <label class="option"><input type="radio" name="estilo" value="Solo Base" checked> SOLO BASE ($0)</label>
+        <label class="option"><input type="radio" name="estilo" value="Choco-Monster"> CHOCO-MONSTER <span class="price-tag">+$25</span></label>
+        <label class="option"><input type="radio" name="estilo" value="Berry Fit"> BERRY FIT <span class="price-tag">+$25</span></label>
+        <label class="option"><input type="radio" name="estilo" value="El Energético"> EL ENERGÉTICO <span class="price-tag">+$30</span></label>
+        <label class="option"><input type="radio" name="estilo" value="Desayuno Total"> DESAYUNO TOTAL <span class="price-tag">+$20</span></label>
+    </div>
+
+    <div class="section">
+        <h3>3. TIPO DE LECHE</h3>
+        <label class="option"><input type="radio" name="leche" value="Vaca" checked> LECHE DE VACA</label>
+        <label class="option"><input type="radio" name="leche" value="Agua"> AGUA (LIGHT)</label>
+        <label class="option"><input type="radio" name="leche" value="Almendra/Coco"> ALMENDRA/COCO <span class="price-tag">+$15</span></label>
+    </div>
+
+    <div class="promo-box">
+        🔥 <b>TRAE TU TERMO:</b> ¡Topping de Avena o Café GRATIS!
+    </div>
+    <br>
+
+    <button onclick="enviarWhatsApp()">🚀 ENVIAR PEDIDO A WHATSAPP</button>
+</div>
+
+<script>
+function enviarWhatsApp() {
+    const telefono = "5219531310794"; // REEMPLAZA ESTO (EJ: 5219511234567)
+    
+    const nombre = document.getElementById('nombre').value;
+    const direccion = document.getElementById('direccion').value;
+    const horario = document.getElementById('horario').value;
+    
+    const base = document.querySelector('input[name="base"]:checked').value;
+    const estilo = document.querySelector('input[name="estilo"]:checked').value;
+    const leche = document.querySelector('input[name="leche"]:checked').value;
+    
+    if(!nombre || !direccion) {
+        alert("Por favor llena tu nombre y dirección");
+        return;
+    }
+
+    let mensaje = `*NUEVO PEDIDO: MUSCLE %26 SHAKES*%0A%0A`;
+    mensaje += `👤 *Cliente:* ${nombre}%0A`;
+    mensaje += `📍 *Dirección:* ${direccion}%0A`;
+    mensaje += `⏰ *Hora:* ${horario}%0A%0A`;
+    mensaje += `🥤 *DETALLE DEL BATIDO:*%0A`;
+    mensaje += `- Base: ${base}%0A`;
+    mensaje += `- Estilo: ${estilo}%0A`;
+    mensaje += `- Leche: ${leche}%0A`;
+
+    const url = `https://wa.me/${telefono}?text=${mensaje}`;
+    window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
